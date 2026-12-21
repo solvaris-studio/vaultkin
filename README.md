@@ -2,6 +2,8 @@
 
 A zero-knowledge password manager and 2FA authenticator built with React, TypeScript, Vite, and Electron. Cross-platform (Web / macOS / Windows / Linux), with a companion browser extension for autofill in development (not shipped in releases yet).
 
+Website: https://solvaris-studio.github.io/vaultkin/
+
 > Built with the help of AI and reviewed by the developer.
 
 ## Highlights

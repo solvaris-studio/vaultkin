@@ -24,7 +24,7 @@ Markdown. `pnpm check:store` checks that every locale has a file with all links.
 
 | Field              | Chrome                                                                  | Edge | Firefox (AMO)       |
 | ------------------ | ----------------------------------------------------------------------- | ---- | ------------------- |
-| Website / Homepage | https://solvaris-website.pages.dev/projects/vaultkin/                   | same | same                |
+| Website / Homepage | https://solvaris-studio.github.io/vaultkin/ (Hebrew: /he/)              | same | same                |
 | Support            | https://github.com/solvaris-studio/vaultkin/issues                      | same | same (Support site) |
 | Privacy policy     | https://github.com/solvaris-studio/vaultkin/blob/master/docs/PRIVACY.md | same | same                |
 
