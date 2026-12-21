@@ -3,7 +3,7 @@
   "version": "1.0.0-beta.4",
   "description": "Zero-knowledge password manager & 2FA authenticator",
   "main": "build/electron/main.js",
-  "homepage": "https://github.com/solvaris-studio/vaultkin",
+  "homepage": "https://solvaris-studio.github.io/vaultkin/",
   "license": "GPL-3.0-only",
   "author": {
     "name": "Vaultkin",
