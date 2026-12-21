@@ -24,6 +24,7 @@
     "build:extension:release": "node scripts/build-extension.mjs --release",
     "package:extension": "node scripts/package-extension.mjs",
     "build:cli": "node scripts/build-cli.mjs",
+    "build:site": "node scripts/build-site.mjs",
     "validate:extension": "node scripts/validate-extension-manifest.mjs",
     "dev": "vite --config config/vite.config.ts",
     "electron:build": "pnpm run build && pnpm run build:electron && pnpm run build:bridge-host",

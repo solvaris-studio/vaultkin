@@ -1,0 +1,25 @@
+{
+  "repo": "https://github.com/solvaris-studio/vaultkin",
+  "releases": "https://github.com/solvaris-studio/vaultkin/releases",
+  "solvaris": "https://solvaris-website.pages.dev/projects/vaultkin/",
+  "donate": [
+    { "name": "Ko-fi", "url": "https://ko-fi.com/solvaris1" },
+    { "name": "Buy Me a Coffee", "url": "https://buymeacoffee.com/solvaris" },
+    { "name": "Patreon", "url": "https://www.patreon.com/c/Solvaris" }
+  ],
+  "stores": [
+    { "name": "Chrome Web Store", "url": "" },
+    { "name": "Firefox Add-ons", "url": "" },
+    { "name": "Microsoft Edge Add-ons", "url": "" }
+  ],
+  "screenshots": [
+    {
+      "file": "1-logins.png",
+      "en": "Logins for the site you are on",
+      "he": "הכניסות של האתר שבו אתם נמצאים"
+    },
+    { "file": "2-save.png", "en": "Saving a new login", "he": "שמירת כניסה חדשה" },
+    { "file": "3-update.png", "en": "Updating a changed password", "he": "עדכון סיסמה שהשתנתה" },
+    { "file": "4-settings.png", "en": "Extension settings", "he": "הגדרות התוסף" }
+  ]
+}
