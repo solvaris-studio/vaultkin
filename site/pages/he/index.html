@@ -1,0 +1,61 @@
+<section class="hero">
+  <img class="hero-logo" src="{{root}}assets/logo.svg" alt="" width="96" height="96" />
+  <h1>Vaultkin</h1>
+  <p class="lead">
+    מנהל סיסמאות ומאמת דו־שלבי ששומר את הכספת שלכם במחשב שלכם. בלי חשבון, בלי ענן ובלי מעקב.
+  </p>
+  <p class="note">גרסת בטא. לא עבר ביקורת אבטחה חיצונית.</p>
+  <p class="actions">
+    <a class="btn btn-primary" href="{{releases}}">הורדת אפליקציית הדסקטופ</a>
+    <a class="btn" href="{{repo}}">קוד המקור ב־GitHub</a>
+  </p>
+</section>
+
+<section aria-labelledby="what">
+  <h2 id="what">מה הוא עושה</h2>
+  <ul class="features">
+    <li>
+      <strong>הכספת נשארת אצלכם.</strong> כניסות, פתקים, כרטיסים, סודות של אימות דו־שלבי, מפתחות
+      גישה, מפתחות SSH וקבצים מצורפים מוצפנים במכשיר שלכם. סיסמת המאסטר לא נשמרת ולא נשלחת לשום
+      מקום.
+    </li>
+    <li>
+      <strong>קודים לאימות דו־שלבי.</strong> קודים חד־פעמיים מבוססי זמן (TOTP) ליד הכניסות שלכם.
+    </li>
+    <li>
+      <strong>בדיקת דליפות.</strong> Watchtower בודק סיסמאות מול Have I Been Pwned בלי לשלוח את
+      הסיסמה.
+    </li>
+    <li>
+      <strong>סנכרון בדרך שלכם.</strong> תיקייה שמסונכרנת בכלי שתבחרו, או שרת WebDAV משלכם. נשלח רק
+      קובץ הכספת המוצפן.
+    </li>
+    <li><strong>אפליקציית דסקטופ</strong> ל־Windows, ל־macOS ול־Linux, בעברית ובאנגלית.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="ext">
+  <h2 id="ext">תוסף לדפדפן</h2>
+  <p>
+    התוסף של Vaultkin ממלא כניסות לאתרים וקודים חד־פעמיים מאפליקציית הדסקטופ שבאותו מחשב. הוא מציע
+    רק כניסות שנשמרו לאתר שבו אתם נמצאים, מציע לשמור סיסמאות חדשות או סיסמאות שהשתנו, ומציע סיסמה
+    חזקה בטופסי הרשמה. הוא לא שומר עותק של הכניסות שלכם.
+  </p>
+  {{stores}}
+  <div class="shots">{{screenshots}}</div>
+</section>
+
+<section aria-labelledby="more">
+  <h2 id="more">עוד</h2>
+  <ul>
+    <li><a href="{{root}}he/privacy.html">מדיניות פרטיות</a></li>
+    <li><a href="{{root}}he/changelog.html">יומן שינויים</a></li>
+    <li><a href="{{solvaris}}">Vaultkin באתר של Solvaris</a></li>
+  </ul>
+</section>
+
+<section aria-labelledby="support">
+  <h2 id="support">תמיכה בפרויקט</h2>
+  <p>Vaultkin חינמי וקוד פתוח (GPL-3.0). אם הוא עוזר לכם, אפשר לתמוך בפיתוח שלו:</p>
+  {{donate}}
+</section>

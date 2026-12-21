@@ -1,0 +1,63 @@
+<section class="hero">
+  <img class="hero-logo" src="{{root}}assets/logo.svg" alt="" width="96" height="96" />
+  <h1>Vaultkin</h1>
+  <p class="lead">
+    A password manager and 2FA authenticator that keeps your vault on your own device. No account,
+    no cloud, no tracking.
+  </p>
+  <p class="note">Beta. Not externally audited.</p>
+  <p class="actions">
+    <a class="btn btn-primary" href="{{releases}}">Download the desktop app</a>
+    <a class="btn" href="{{repo}}">Source code on GitHub</a>
+  </p>
+</section>
+
+<section aria-labelledby="what">
+  <h2 id="what">What it does</h2>
+  <ul class="features">
+    <li>
+      <strong>Your vault stays with you.</strong> Logins, notes, cards, 2FA secrets, passkeys, SSH
+      keys and attachments are encrypted on your device. Your master password is never stored or
+      sent anywhere.
+    </li>
+    <li><strong>2FA codes.</strong> Time-based one-time codes (TOTP) next to your logins.</li>
+    <li>
+      <strong>Breach check.</strong> Watchtower checks passwords against Have I Been Pwned without
+      sending the password.
+    </li>
+    <li>
+      <strong>Sync your way.</strong> Use a folder synced by a tool you choose, or your own WebDAV
+      server. Only the encrypted vault file is sent.
+    </li>
+    <li><strong>Desktop app</strong> for Windows, macOS and Linux, in English and Hebrew.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="ext">
+  <h2 id="ext">Browser extension</h2>
+  <p>
+    The Vaultkin extension fills your website logins and one-time codes from the desktop app on the
+    same computer. It offers only logins saved for the site you are on, offers to save new or
+    changed passwords, and suggests strong passwords on sign-up forms. It keeps no copy of your
+    logins.
+  </p>
+  {{stores}}
+  <div class="shots">{{screenshots}}</div>
+</section>
+
+<section aria-labelledby="more">
+  <h2 id="more">More</h2>
+  <ul>
+    <li><a href="{{root}}privacy.html">Privacy policy</a></li>
+    <li><a href="{{root}}changelog.html">Changelog</a></li>
+    <li><a href="{{solvaris}}">Vaultkin on the Solvaris site</a></li>
+  </ul>
+</section>
+
+<section aria-labelledby="support">
+  <h2 id="support">Support the project</h2>
+  <p>
+    Vaultkin is free and open source (GPL-3.0). If it helps you, you can support its development:
+  </p>
+  {{donate}}
+</section>
