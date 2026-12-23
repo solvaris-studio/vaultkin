@@ -39,3 +39,4 @@ yarn-error.log*
 out/
 archive/
 .artifacts/
+native/bridge-host/target/
