@@ -12,7 +12,7 @@ import * as os from "os";
 import * as path from "path";
 import { BridgeInstaller, stableCopy, windowsRegistry } from "./bridge-install";
 
-/** Standalone host shipped with packaged builds (scripts/build-bridge-host.mjs). */
+/** Standalone host shipped with packaged builds (native/bridge-host, built by scripts/build-bridge-host.mjs). */
 function packagedHostPath(): string {
   const name = `vaultkin-bridge-host${process.platform === "win32" ? ".exe" : ""}`;
   return path.join(process.resourcesPath, "bridge-host", name);

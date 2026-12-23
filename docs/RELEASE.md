@@ -11,6 +11,11 @@
      - Windows NSIS;
      - macOS universal DMG;
      - Linux AppImage, deb and rpm.
+
+     Each installer carries the browser-extension host, built from
+     `native/bridge-host` by `build:bridge-host` (needs rustup; the script adds
+     the Rust targets it uses). Locally, set `CARGO_TARGET_DIR` to keep its
+     build output outside the repository if you like.
    - **Extras.** Builds the store packages (`build:extension:release`, with
      no dev hosts; Chrome zip and Firefox zip) and the `sv` CLI.
    - **Draft release.** Creates a **draft** GitHub Release with:
@@ -42,8 +47,9 @@ then run `release/win-unpacked/Vaultkin.exe` and check:
 
 - **Code signing.** Decided: builds ship unsigned (see
   [CODE_SIGNING_POLICY.md](CODE_SIGNING_POLICY.md)).
-- **macOS.** The universal extension host starts on the macOS CI runner (release
-  job). Pairing with a browser on a Mac has not been tested.
+- **macOS.** The universal extension host (Rust, ADR 0009) starts under both
+  architectures on the macOS CI runner (Bridge host job). Pairing with a browser
+  on a Mac has not been tested.
 - **External security audit** before 1.0 (see `docs/THREAT_MODEL.md`).
 
 ## Decisions only the owner can make

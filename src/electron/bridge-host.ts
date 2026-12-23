@@ -1,10 +1,10 @@
 /**
  * @file src/electron/bridge-host.ts
- * The native-messaging host the browser launches (ADR 0007). Runs as plain
- * Node. Packaged builds ship it as a standalone binary
- * (scripts/build-bridge-host.mjs, a Node single executable), so the app
- * binary keeps the RunAsNode fuse off. In dev it runs as Electron with
- * ELECTRON_RUN_AS_NODE=1 (see bridge-host-path.ts). The Electron app binary
+ * The native-messaging host the browser launches in dev (ADR 0007). Runs as
+ * Electron with ELECTRON_RUN_AS_NODE=1 (see bridge-host-path.ts). Packaged
+ * builds ship the Rust host in native/bridge-host instead (ADR 0009), so the
+ * app binary keeps the RunAsNode fuse off; tests/integration/
+ * bridge-host.contract.test.ts holds both to the same behaviour. The Electron app binary
  * itself can't be the host on Windows because it writes a CRLF to stdout at
  * startup, which corrupts the length-prefixed framing.
  *

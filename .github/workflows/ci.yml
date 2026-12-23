@@ -10,6 +10,8 @@
 #   6. Lighthouse (Core Web Vitals on the app shell — advisory, "warn" only)
 #   7. E2E (Playwright, against a real dev server — Chromium/Firefox/WebKit)
 #   8. Extension (esbuild bundle + manifest validation)
+#   9. Bridge host (Rust native-messaging host: fmt, clippy, tests, cargo-deny,
+#      release build per OS + the contract test against it)
 #
 # On release tag (v*.*.*): builds cross-platform Electron distributables and
 # publishes a draft GitHub Release with SHA-256 checksums attached.
@@ -241,6 +243,66 @@ jobs:
           path: build/extension/
           retention-days: 7
 
+  # ── 8a. Native-messaging host (Rust, native/bridge-host) ──────────────────
+  # Builds the host exactly as the release does (scripts/build-bridge-host.mjs:
+  # static musl on Linux, static CRT on Windows, universal + ad hoc signed on
+  # macOS) and runs the contract test against it and the dev (Node) relay.
+  bridge-host:
+    name: Bridge host (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - name: Rust toolchain
+        run: |
+          rustup toolchain install stable --profile minimal --component clippy,rustfmt
+          rustup default stable
+          rustc --version
+      - name: fmt, clippy, unit tests
+        working-directory: native/bridge-host
+        run: |
+          cargo fmt --check
+          cargo clippy --locked --all-targets -- -D warnings
+          cargo test --locked
+      - name: Release build
+        run: pnpm run build:bridge-host
+      - name: Contract test (Rust host and Node relay)
+        run: pnpm exec vitest run --config config/vitest.config.ts tests/integration/bridge-host.contract.test.ts
+        env:
+          SV_REQUIRE_RUST_BRIDGE_HOST: "1"
+      - name: Universal, signed, starts (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          host=build/bridge-host/vaultkin-bridge-host
+          lipo -info "$host" | grep -q 'x86_64 arm64'
+          codesign --verify "$host"
+          set +e; arch -x86_64 "$host"; x64=$?; arch -arm64 "$host"; arm=$?; set -e
+          test "$x64" = 2 && test "$arm" = 2
+      - name: Static binary (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          file build/bridge-host/vaultkin-bridge-host | tee /dev/stderr | grep -qE 'statically linked|static-pie linked'
+      - name: Size
+        run: ls -l build/bridge-host/
+
+  bridge-host-deny:
+    name: Bridge host dependencies (cargo-deny)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: EmbarkStudios/cargo-deny-action@v2
+        with:
+          manifest-path: native/bridge-host/Cargo.toml
+          command: check advisories bans licenses sources
+
   # ── 8b. CLI (release tags only) ────────────────────────────────────────────
   # The extension store zips are left out while the extension is unpublished
   # (src/features.ts); job 8 still builds and validates it. To ship them again,
@@ -292,6 +354,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
+      # build:bridge-host (part of electron:build) compiles the Rust host and
+      # adds the target(s) it needs with rustup.
+      - name: Rust toolchain
+        shell: bash
+        run: rustup toolchain install stable --profile minimal && rustup default stable
 
       - name: Build Electron (macOS)
         if: matrix.platform == 'macOS'
@@ -330,7 +397,7 @@ jobs:
   release:
     name: Create Release
     runs-on: ubuntu-latest
-    needs: [build-electron, release-extras, dependency-check]
+    needs: [build-electron, release-extras, dependency-check, bridge-host, bridge-host-deny]
     if: startsWith(github.ref, 'refs/tags/v')
     permissions:
       contents: write

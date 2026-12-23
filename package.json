@@ -102,7 +102,6 @@
     "jsdom": "^31.3.0",
     "lint-staged": "^17.7.0",
     "lucide-react": "^1.94.0",
-    "postject": "1.0.0-alpha.6",
     "prettier": "^3.10.3",
     "qrcode-generator": "2.0.4",
     "react": "^19.3.1",

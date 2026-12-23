@@ -47,7 +47,9 @@ Releases; never automatic). See [PRIVACY.md](PRIVACY.md).
 Vaultkin is GPL-3.0. Every component that ships in the app is under an
 OSI-approved license: MIT, ISC, Apache-2.0, BSD and BlueOak-1.0.0 for code,
 SIL OFL-1.1 for the bundled fonts, and Electron (MIT) with Chromium's own
-open-source components. There is no proprietary or dual-licensed commercial
+open-source components. The native-messaging host (Rust) links the Rust
+standard library and `windows-sys` or `libc` (MIT OR Apache-2.0); on Linux it
+is statically linked with musl (MIT). There is no proprietary or dual-licensed commercial
 component. `sbom.json` in each release lists the components.
 
 ## Uninstalling
