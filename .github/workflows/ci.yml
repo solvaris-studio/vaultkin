@@ -289,7 +289,7 @@ jobs:
       - name: Static binary (Linux)
         if: runner.os == 'Linux'
         run: |
-          file build/bridge-host/vaultkin-bridge-host | tee /dev/stderr | grep -q 'statically linked'
+          file build/bridge-host/vaultkin-bridge-host | tee /dev/stderr | grep -qE 'statically linked|static-pie linked'
       - name: Size
         run: ls -l build/bridge-host/
 
