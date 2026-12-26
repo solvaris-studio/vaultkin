@@ -32,7 +32,7 @@ jobs:
       - uses: ./.github/actions/setup
       - run: pnpm exec vitest run --config config/vitest.config.ts tests/site
       - run: pnpm run build:site
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: .artifacts/site
 
